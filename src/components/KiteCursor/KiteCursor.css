@@ -1,0 +1,101 @@
+
+/* Keep the custom cursor above all website content. */
+.kite-cursor-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Hide the native cursor only on supported desktop devices. */
+body.kite-cursor-active,
+body.kite-cursor-active * {
+  cursor: none !important;
+}
+
+/* SVG trail */
+.kite-cursor-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.kite-cursor-trail path {
+  fill: none;
+  stroke: rgba(220, 220, 220, 0.34);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The kite itself */
+.kite-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 180px;
+  height: 180px;
+
+  margin-left: -100px;
+  margin-top: -120px;
+
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.kite-cursor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+
+  filter: drop-shadow(0 3px 5px rgba(59, 56, 56, 0.35));
+}
+
+/* Idle state: return to the logo and gently float. */
+.kite-cursor--home img {
+  animation: kite-cursor-float 3s ease-in-out infinite;
+}
+
+@keyframes kite-cursor-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Touch devices always keep their normal system interaction. */
+@media (hover: none), (pointer: coarse) {
+  .kite-cursor-wrapper {
+    display: none;
+  }
+
+  body.kite-cursor-active,
+  body.kite-cursor-active * {
+    cursor: auto !important;
+  }
+}
+
+/* Accessibility: don't force custom cursor animation when reduced motion is enabled. */
+@media (prefers-reduced-motion: reduce) {
+  .kite-cursor-wrapper {
+    display: none;
+  }
+
+  body.kite-cursor-active,
+  body.kite-cursor-active * {
+    cursor: auto !important;
+  }
+}

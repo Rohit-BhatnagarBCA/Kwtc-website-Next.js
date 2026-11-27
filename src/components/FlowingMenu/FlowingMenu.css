@@ -1,0 +1,536 @@
+
+/* =========================================================
+   FLOWING MENU — MAIN CONTAINER
+========================================================= */
+
+.flowing-menu {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: inherit;
+  background: transparent;
+}
+
+.flowing-menu *,
+.flowing-menu *::before,
+.flowing-menu *::after {
+  box-sizing: border-box;
+}
+
+.flowing-menu__list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+/* =========================================================
+   MENU ROWS
+========================================================= */
+
+.flowing-menu__item {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 90px;
+  isolation: isolate;
+  transition: opacity 0.35s ease;
+}
+
+.flowing-menu__item.is-dimmed {
+  opacity: 0.35;
+}
+
+.flowing-menu__item.is-active {
+  opacity: 1;
+}
+
+/* Row divider */
+.flowing-menu__divider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: var(--flowing-menu-border);
+  transform-origin: left center;
+}
+
+/* =========================================================
+   MENU LINK / BUTTON
+========================================================= */
+
+.flowing-menu__link {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: inherit;
+  padding: 22px 12px;
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-align: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flowing-menu__link:focus {
+  outline: none;
+}
+
+.flowing-menu__link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -3px;
+}
+
+/* Left alignment */
+.flowing-menu[data-align="left"] .flowing-menu__link {
+  text-align: left;
+}
+
+/* =========================================================
+   INDEX NUMBER
+========================================================= */
+
+.flowing-menu__index {
+  display: block;
+  min-width: 32px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 400;
+  opacity: 0.6;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TITLE / TEXT
+========================================================= */
+
+.flowing-menu__label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.flowing-menu__label-text {
+  display: inline-block;
+  max-width: 100%;
+  font-size: clamp(24px, 4.1vw, 58px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  transition:
+    transform 0.45s cubic-bezier(.22, 1, .36, 1),
+    opacity 0.3s ease;
+  will-change: transform;
+}
+
+.flowing-menu__item:hover .flowing-menu__label-text,
+.flowing-menu__item.is-active .flowing-menu__label-text {
+  transform: translateX(8px);
+}
+
+/* Active dot */
+.flowing-menu__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+.flowing-menu__item:not(.is-active) .flowing-menu__dot {
+  transform: scale(0);
+}
+
+/* =========================================================
+   RIGHT SIDE CONTENT
+========================================================= */
+
+.flowing-menu__end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  min-width: 0;
+}
+
+.flowing-menu__meta {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  opacity: 0.65;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.flowing-menu__arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 400;
+  transition:
+    transform 0.45s cubic-bezier(.22, 1, .36, 1),
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.flowing-menu__item:hover .flowing-menu__arrow,
+.flowing-menu__item.is-active .flowing-menu__arrow {
+  transform: rotate(45deg);
+}
+
+/* =========================================================
+   HOVER BAND
+========================================================= */
+
+.flowing-menu__band {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(100% 0 0 0);
+  background-color: var(--flowing-menu-marquee-bg);
+  color: var(--flowing-menu-marquee-color);
+  will-change: clip-path, opacity;
+}
+
+/* =========================================================
+   MARQUEE TRACK
+========================================================= */
+
+.flowing-menu__track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  height: 100%;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+/* Each repeated marquee unit */
+.flowing-menu__part {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 56px);
+  height: 100%;
+  padding-inline: clamp(20px, 3vw, 48px);
+  white-space: nowrap;
+}
+
+/* Marquee text */
+.flowing-menu__part-text {
+  display: inline-block;
+  flex: 0 0 auto;
+  font-size: clamp(24px, 4.1vw, 58px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   MARQUEE IMAGES
+========================================================= */
+
+.flowing-menu__image {
+  position: relative;
+  display: inline-block;
+  width: clamp(100px, 13vw, 180px);
+  height: clamp(48px, 5vw, 72px);
+  flex: 0 0 auto;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+/* Image shape variants */
+.flowing-menu[data-image-shape="pill"]
+.flowing-menu__image {
+  border-radius: 999px;
+}
+
+.flowing-menu[data-image-shape="rounded"]
+.flowing-menu__image {
+  border-radius: 12px;
+}
+
+.flowing-menu[data-image-shape="square"]
+.flowing-menu__image {
+  border-radius: 0;
+}
+
+.flowing-menu[data-image-shape="circle"]
+.flowing-menu__image {
+  width: clamp(48px, 5vw, 72px);
+  height: clamp(48px, 5vw, 72px);
+  border-radius: 50%;
+}
+
+/* =========================================================
+   ALIGNMENT
+========================================================= */
+
+.flowing-menu[data-align="left"]
+.flowing-menu__part {
+  justify-content: flex-start;
+}
+
+.flowing-menu[data-align="center"]
+.flowing-menu__part {
+  justify-content: center;
+}
+
+/* =========================================================
+   CARRY CONTENT MODE
+========================================================= */
+
+.flowing-menu[data-carry-content="true"]
+.flowing-menu__band {
+  transition: none;
+}
+
+/* =========================================================
+   INTRO ANIMATION SUPPORT
+========================================================= */
+
+.flowing-menu [data-flow-intro] {
+  opacity: 1;
+}
+
+.flowing-menu[data-intro-finished="false"]
+[data-flow-intro] {
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+   HOVER INTERACTIONS
+========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .flowing-menu__item:hover {
+    opacity: 1;
+  }
+
+  .flowing-menu__item:hover
+  .flowing-menu__label-text {
+    transform: translateX(8px);
+  }
+
+  .flowing-menu__item:hover
+  .flowing-menu__arrow {
+    transform: rotate(45deg);
+  }
+}
+
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+  .flowing-menu__item {
+    min-height: 78px;
+  }
+
+  .flowing-menu__link {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 20px 8px;
+  }
+
+  .flowing-menu__label-text,
+  .flowing-menu__part-text {
+    font-size: clamp(25px, 5vw, 42px);
+  }
+
+  .flowing-menu__end {
+    gap: 12px;
+  }
+
+  .flowing-menu__arrow {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    font-size: 17px;
+  }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+  .flowing-menu__item {
+    min-height: 70px;
+  }
+
+  .flowing-menu__link {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 18px 4px;
+  }
+
+  .flowing-menu__index {
+    min-width: 24px;
+    font-size: 10px;
+  }
+
+  .flowing-menu__label {
+    gap: 10px;
+  }
+
+  .flowing-menu__label-text,
+  .flowing-menu__part-text {
+    font-size: clamp(23px, 7vw, 34px);
+    letter-spacing: -0.04em;
+  }
+
+  .flowing-menu__meta {
+    display: none;
+  }
+
+  .flowing-menu__end {
+    gap: 8px;
+  }
+
+  .flowing-menu__arrow {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    font-size: 16px;
+  }
+
+  .flowing-menu__part {
+    gap: 20px;
+    padding-inline: 20px;
+  }
+
+  .flowing-menu__image {
+    width: 100px;
+    height: 45px;
+  }
+
+  .flowing-menu[data-image-shape="circle"]
+  .flowing-menu__image {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+  .flowing-menu__link {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 2px;
+  }
+
+  .flowing-menu__label-text {
+    font-size: 22px;
+  }
+
+  .flowing-menu__arrow {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+    font-size: 14px;
+  }
+
+  .flowing-menu__part-text {
+    font-size: 22px;
+  }
+}
+
+/* =========================================================
+   TOUCH DEVICE
+========================================================= */
+
+@media (hover: none) {
+  .flowing-menu__item:hover
+  .flowing-menu__label-text {
+    transform: none;
+  }
+
+  .flowing-menu__item:hover
+  .flowing-menu__arrow {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .flowing-menu *,
+  .flowing-menu *::before,
+  .flowing-menu *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .flowing-menu__track {
+    transform: none !important;
+  }
+
+  .flowing-menu__label-text {
+    transform: none !important;
+  }
+}
